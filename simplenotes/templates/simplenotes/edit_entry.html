@@ -1,0 +1,17 @@
+{% extends "simplenotes/base.html" %}
+{% load django_bootstrap5 %}
+
+{% block page_header %}
+    <h1>{{ topic }}</h1>
+{% endblock page_header %}
+
+{% block content %}
+
+    <a href="{% url 'simplenotes:topic' topic.id %}"><button class="btn btn-outline-secondary btn-sm">Back to entries</button></a>
+    <form action="{% url 'simplenotes:edit_entry' entry.id %}" method="post">
+        {% csrf_token %}
+        {% bootstrap_form form %}
+        {% bootstrap_button button_type="submit" content="Save changes" %}
+    </form>
+
+{% endblock content %}
